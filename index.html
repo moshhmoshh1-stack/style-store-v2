@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f1b17">
+<title>ستايل | ملابس اونلاين</title>
+<meta name="description" content="كل منتجات ستايل | ملابس اونلاين: الصور والأسعار، والطلب على واتساب 01019198101.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --ink: #0f1b17;
+    --ink-soft: #24352d;
+    --paper: #f6f6f2;
+    --surface: #ffffff;
+    --muted: #5c6660;
+    --line: #e2e3dd;
+    --accent: #d8ff3e;
+    --accent-ink: #0f1b17;
+    --whatsapp: #1faa5a;
+    --text-sm: 0.875rem;
+    --text-body: 1rem;
+    --text-head: 1.375rem;
+    --radius: 18px;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: var(--text-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+
+.shell { width: min(1180px, 100%); margin: 0 auto; padding: 0 20px; }
+
+/* masthead */
+.masthead {
+    position: sticky; top: 0; z-index: 30;
+    background: var(--paper);
+    border-bottom: 1px solid transparent;
+    transition: border-color 180ms var(--ease), background-color 180ms var(--ease);
+}
+.masthead.is-stuck { border-bottom-color: var(--line); background: rgba(246,246,242,0.94); backdrop-filter: blur(10px); }
+.masthead-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; }
+.brand { display: flex; align-items: baseline; gap: 10px; text-decoration: none; }
+.brand-name { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
+.brand-sub { font-size: var(--text-sm); color: var(--muted); }
+.mast-actions { display: flex; align-items: center; gap: 10px; }
+.mast-count { font-size: var(--text-sm); color: var(--muted); font-variant-numeric: tabular-nums; }
+.mast-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    min-height: 40px; padding: 0 16px; border-radius: 999px;
+    background: var(--ink); color: var(--paper); text-decoration: none;
+    font-size: var(--text-sm); font-weight: 600;
+    transition: transform 180ms var(--ease), background-color 180ms var(--ease);
+}
+.mast-link:hover { background: var(--ink-soft); }
+.mast-link:active { transform: scale(0.97); }
+
+/* controls */
+.controls { display: grid; gap: 14px; padding: 18px 0 6px; }
+.search-row { position: relative; }
+.search-row input {
+    width: 100%; min-height: 52px; padding-block: 0; padding-inline: 46px 18px;
+    border: 1px solid var(--line); border-radius: 999px; background: var(--surface);
+    font: inherit; font-size: var(--text-body); color: var(--ink);
+    outline: none; transition: border-color 160ms var(--ease), box-shadow 160ms var(--ease);
+}
+.search-row input:focus { border-color: var(--ink); box-shadow: 0 0 0 4px rgba(15,27,23,0.06); }
+.search-row svg { position: absolute; inset-inline-start: 18px; top: 50%; transform: translateY(-50%); opacity: 0.45; }
+
+.segments { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; padding: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; }
+.segments::-webkit-scrollbar { display: none; }
+.segment {
+    flex: 0 0 auto; min-height: 40px; padding: 0 16px; border: 0; border-radius: 999px;
+    background: transparent; color: var(--ink-soft); cursor: pointer; white-space: nowrap;
+    font-size: var(--text-sm); font-weight: 600;
+    transition: background-color 160ms var(--ease), color 160ms var(--ease);
+}
+.segment:hover { background: #eef0e9; }
+.segment[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.segment[aria-pressed="true"]:hover { background: #cbf22f; }
+
+.result-line { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 6px 0 4px; }
+.result-line p { margin: 0; font-size: var(--text-sm); color: var(--muted); font-variant-numeric: tabular-nums; }
+.reset { border: 0; background: none; padding: 0; color: var(--muted); font-size: var(--text-sm); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.reset:hover { color: var(--ink); }
+
+/* grid */
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; padding: 6px 0 10px; }
+.card { display: flex; flex-direction: column; text-align: start; border: 0; background: none; padding: 0; cursor: pointer; }
+.card-media { position: relative; overflow: hidden; border-radius: var(--radius); background: #e9eae3; aspect-ratio: 3 / 4; }
+.card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 520ms var(--ease); }
+.card:hover .card-media img { transform: scale(1.04); }
+.card:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; border-radius: 6px; }
+.card-title { margin: 10px 0 0; font-size: var(--text-body); font-weight: 600; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.card-price { margin: 2px 0 0; font-size: var(--text-body); font-weight: 700; font-variant-numeric: tabular-nums; }
+.card-price span { font-size: var(--text-sm); font-weight: 400; color: var(--muted); }
+.card-meta { margin: 2px 0 0; font-size: var(--text-sm); color: var(--muted); }
+
+.more-row { display: flex; justify-content: center; padding: 18px 0 8px; }
+.more {
+    min-height: 52px; padding: 0 28px; border-radius: 999px; border: 1px solid var(--ink);
+    background: transparent; font-size: var(--text-body); font-weight: 600; cursor: pointer;
+    transition: background-color 180ms var(--ease), color 180ms var(--ease);
+}
+.more:hover { background: var(--ink); color: var(--paper); }
+
+/* info sections */
+.info { display: grid; gap: 20px; padding: 40px 0 0; }
+.panel { border-radius: calc(var(--radius) + 6px); padding: 26px; background: var(--surface); border: 1px solid var(--line); }
+.panel h2 { margin: 0 0 6px; font-size: var(--text-head); font-weight: 700; letter-spacing: -0.02em; }
+.panel p { margin: 0 0 4px; color: var(--ink-soft); max-width: 60ch; }
+.panel p.small { font-size: var(--text-sm); color: var(--muted); }
+.steps { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; counter-reset: step; }
+.steps li { display: flex; gap: 12px; align-items: flex-start; color: var(--ink-soft); }
+.steps li::before { counter-increment: step; content: counter(step); flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: var(--paper); font-size: var(--text-sm); font-weight: 600; display: grid; place-items: center; margin-top: 2px; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 22px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: var(--text-body); transition: transform 180ms var(--ease), background-color 180ms var(--ease), color 180ms var(--ease); }
+.btn:active { transform: scale(0.98); }
+.btn-solid { background: var(--whatsapp); color: #fff; }
+.btn-solid:hover { background: #188f4c; }
+.btn-line { border: 1px solid var(--ink); color: var(--ink); }
+.btn-line:hover { background: var(--ink); color: var(--paper); }
+.contact-rows { display: grid; gap: 2px; margin-top: 16px; }
+.contact-row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.contact-row:last-child { border-bottom: 0; }
+.contact-row dt { margin: 0; font-size: var(--text-sm); color: var(--muted); }
+.contact-row dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+footer.site-footer { margin-top: 40px; background: var(--ink); color: var(--paper); }
+.footer-inner { display: grid; gap: 26px; padding: 36px 0 30px; }
+.footer-brand { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; }
+.footer-copy { margin: 6px 0 0; font-size: var(--text-sm); color: rgba(246,246,242,0.68); max-width: 46ch; }
+.footer-block h3 { margin: 0 0 6px; font-size: var(--text-body); font-weight: 600; }
+.footer-block p { margin: 0 0 12px; font-size: var(--text-sm); color: rgba(246,246,242,0.7); }
+.footer-num { font-size: var(--text-head); font-weight: 700; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.footer-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.footer-actions .btn-line { border-color: rgba(246,246,242,0.4); color: var(--paper); }
+.footer-actions .btn-line:hover { background: var(--paper); color: var(--ink); }
+
+/* product sheet */
+.sheet-backdrop { position: fixed; inset: 0; background: rgba(15,27,23,0.5); opacity: 0; pointer-events: none; transition: opacity 200ms var(--ease); z-index: 40; }
+.sheet-backdrop.open { opacity: 1; pointer-events: auto; }
+.sheet {
+    position: fixed; z-index: 50; inset-inline: 0; bottom: 0; max-height: 92dvh; overflow-y: auto;
+    background: var(--paper); border-radius: 24px 24px 0 0;
+    transform: translateY(102%); transition: transform 280ms var(--ease);
+    padding: 18px 20px calc(24px + env(safe-area-inset-bottom));
+}
+.sheet.open { transform: translateY(0); }
+.sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.sheet-close { border: 0; background: #e9eae3; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; flex: 0 0 auto; }
+.sheet-body { display: grid; gap: 16px; margin-top: 12px; }
+.sheet-media { border-radius: var(--radius); overflow: hidden; background: #e9eae3; aspect-ratio: 4 / 3; }
+.sheet-media img { width: 100%; height: 100%; object-fit: cover; }
+.sheet h2 { margin: 0; font-size: var(--text-head); font-weight: 700; line-height: 1.35; }
+.sheet-price { margin: 0; font-size: var(--text-head); font-weight: 700; font-variant-numeric: tabular-nums; }
+.sheet-price span { font-size: var(--text-sm); font-weight: 400; color: var(--muted); }
+.spec-list { display: grid; gap: 8px; margin: 0; }
+.spec { display: flex; justify-content: space-between; gap: 14px; padding-bottom: 8px; border-bottom: 1px solid var(--line); font-size: var(--text-sm); }
+.spec dt { color: var(--muted); margin: 0; }
+.spec dd { margin: 0; text-align: end; font-weight: 600; }
+.field { display: grid; gap: 6px; }
+.field > span { font-size: var(--text-sm); color: var(--muted); }
+.field input, .field select, .field textarea {
+    width: 100%; min-height: 48px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px;
+    background: var(--surface); font: inherit; font-size: var(--text-body); color: var(--ink); outline: none;
+}
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--ink); box-shadow: 0 0 0 3px rgba(15,27,23,0.06); }
+.chip-set { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { min-height: 42px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: var(--text-sm); font-weight: 600; cursor: pointer; transition: background-color 150ms var(--ease), color 150ms var(--ease), border-color 150ms var(--ease); }
+.chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.qty { display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--line); border-radius: 999px; padding: 4px; background: var(--surface); }
+.qty button { width: 40px; height: 40px; border-radius: 50%; border: 0; background: #eef0e9; font-size: 1.125rem; cursor: pointer; }
+.qty span { min-width: 28px; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+.summary { border: 1px dashed var(--line); border-radius: 12px; padding: 12px 14px; background: var(--surface); }
+.summary pre { margin: 0; white-space: pre-wrap; word-break: break-word; font-family: inherit; font-size: var(--text-sm); line-height: 1.7; color: var(--ink-soft); }
+.hint { margin: 0; font-size: var(--text-sm); color: var(--muted); }
+.sheet-cta { display: flex; align-items: center; justify-content: center; min-height: 54px; border-radius: 999px; background: var(--whatsapp); color: #fff; text-decoration: none; font-weight: 700; font-size: var(--text-body); transition: background-color 180ms var(--ease), transform 180ms var(--ease); }
+.sheet-cta:hover { background: #188f4c; }
+.sheet-cta:active { transform: scale(0.99); }
+.empty { padding: 40px 0; color: var(--muted); text-align: center; }
+
+@media (min-width: 720px) {
+    .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+    .controls { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); align-items: center; }
+    .brand-name { font-size: 1.75rem; }
+    .info { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+    .footer-inner { grid-template-columns: 1.2fr 1fr; align-items: start; }
+    .sheet { inset-inline: auto 0; width: 480px; max-height: 100dvh; height: 100dvh; border-radius: 24px 0 0 24px; transform: translateX(-104%); padding: 24px 26px; }
+    .sheet.open { transform: translateX(0); }
+}
+@media (min-width: 1080px) {
+    .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .sheet-body { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition-duration: 1ms !important; }
+    .card:hover .card-media img { transform: none; }
+}
+</style>
+</head>
+<body>
+<header class="masthead" id="masthead">
+    <div class="shell masthead-inner">
+        <a class="brand" href="#top">
+            <span class="brand-name">ستايل</span>
+            <span class="brand-sub">ملابس اونلاين</span>
+        </a>
+        <div class="mast-actions">
+            <span class="mast-count" id="mastCount">149 منتج</span>
+            <a class="mast-link" href="https://wa.me/201019198101" target="_blank" rel="noreferrer">واتساب</a>
+        </div>
+    </div>
+</header>
+
+<main id="top">
+    <div class="shell">
+        <div class="controls">
+            <div class="search-row">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+                <input id="search" type="search" placeholder="دوّر بالاسم أو الكود" aria-label="ابحث عن منتج بالاسم أو الكود">
+            </div>
+            <div class="segments" id="segments" role="group" aria-label="أقسام المنتجات"></div>
+        </div>
+        <div class="result-line">
+            <p id="resultLine"></p>
+            <button class="reset" id="resetBtn" type="button" hidden>مسح الفلتر</button>
+        </div>
+        <div class="grid" id="grid"></div>
+        <div class="empty" id="empty" hidden>مفيش منتج بالاسم ده. جرّب كلمة تانية أو قسم تاني.</div>
+        <div class="more-row" id="moreRow" hidden><button class="more" id="moreBtn" type="button">شوف منتجات أكتر</button></div>
+
+        <section class="info">
+            <div class="panel">
+                <h2>إزاي تطلب</h2>
+                <ol class="steps">
+                    <li>اختار المنتج، واضغط عليه عشان تفتح بيانات الطلب.</li>
+                    <li>اختار المقاس واللون والكمية، واكتب اسمك وتليفونك ومحافظتك وعنوانك.</li>
+                    <li>اضغط «اطلب على واتساب»، الرسالة بتوصلنا كاملة، وإحنا نأكد الطلب والشحن معاك.</li>
+                </ol>
+                <p class="small">الشحن 80 جنيه لكل محافظات مصر، والدفع عند الاستلام. المنتجات اللي مش مكتوب عليها الألوان والمقاسات، اسأل عنها في نفس رسالة الطلب.</p>
+            </div>
+            <div class="panel">
+                <h2>اطلب أو اسأل</h2>
+                <dl class="contact-rows">
+                    <div class="contact-row"><dt>واتساب الطلبات</dt><dd>01019198101</dd></div>
+                    <div class="contact-row"><dt>التوصيل</dt><dd>كل محافظات مصر، من 3 أيام لأسبوع</dd></div>
+                    <div class="contact-row"><dt>فيسبوك</dt><dd>ستايل ملابس اونلاين</dd></div>
+                </dl>
+                <div class="cta-row">
+                    <a class="btn btn-solid" href="https://wa.me/201019198101" target="_blank" rel="noreferrer">واتساب الطلبات</a>
+                    <a class="btn btn-line" href="tel:01019198101">اتصل بالمبيعات</a>
+                    <a class="btn btn-line" href="https://www.facebook.com/profile.php?id=61597675430354" target="_blank" rel="noreferrer">صفحتنا على فيسبوك</a>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="shell footer-inner">
+        <div>
+            <div class="footer-brand">ستايل | ملابس اونلاين</div>
+            <p class="footer-copy">منتجات مختارة، وأسعار مكتوبة قدامك، والطلب على واتساب.</p>
+        </div>
+        <div class="footer-block">
+            <h3>للشكاوى والمشاكل</h3>
+            <p>ده رقمي للشكاوى والاستفسارات المهمة</p>
+            <div class="footer-num">01064699858</div>
+            <div class="footer-actions">
+                <a class="btn btn-line" href="tel:01064699858">اتصل للشكاوى</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<div class="sheet-backdrop" id="backdrop"></div>
+<aside class="sheet" id="sheet" aria-hidden="true" aria-label="بيانات الطلب">
+    <div class="sheet-head">
+        <div>
+            <h2 id="sheetTitle"></h2>
+            <p class="sheet-price" id="sheetPrice"></p>
+        </div>
+        <button class="sheet-close" id="sheetClose" type="button" aria-label="إغلاق">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"></path></svg>
+        </button>
+    </div>
+    <div class="sheet-body" id="sheetBody"></div>
+</aside>
+
+<script>
+const WHATSAPP = "201019198101";
+const PAGE = 24;
+const WEAR = ["رجالي", "حريمي", "أحذية"];
+const ORDER = ["رجالي", "حريمي", "أحذية", "شنط", "ساعات", "رياضة", "أطفال", "مفروشات", "مطبخ", "إلكترونيات", "أخرى"];
+const GOVERNORATES = ["القاهرة","الجيزة","الإسكندرية","القليوبية","الشرقية","الدقهلية","البحيرة","المنوفية","الغربية","كفر الشيخ","دمياط","بورسعيد","الإسماعيلية","السويس","شمال سيناء","جنوب سيناء","بني سويف","الفيوم","المنيا","أسيوط","سوهاج","قنا","الأقصر","أسوان","البحر الأحمر","الوادي الجديد","مطروح"];
+
+let PRODUCTS = [{"id": "632592", "name": "قـطعتين مخده فـايبر 50*66", "cat": "مفروشات", "price": 245, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724063210-3013.jpg"}, {"id": "632628", "name": "دريس إيليت", "cat": "حريمي", "price": 570, "colors": [], "sizes": [], "type": "فساتين", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724230212-2877.jpg"}, {"id": "632586", "name": "New york - هـودي", "cat": "رجالي", "price": 375, "colors": [], "sizes": [], "type": "سويت شيرت / هودي", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17972404455-3040.jpg"}, {"id": "632629", "name": "عـبايه كتان أسباني - نسائي", "cat": "حريمي", "price": 520, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724234013-2878.jpg"}, {"id": "632624", "name": "طقم قطعتين بالحزام", "cat": "رياضة", "price": 435, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17972421909-2947.jpg"}, {"id": "632605", "name": "تـوينز قـطعتين", "cat": "رجالي", "price": 770, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724115023-2999.jpg"}, {"id": "632572", "name": "منظم مستلزمات البيبي", "cat": "أخرى", "price": 570, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179723986511-3047.jpg"}, {"id": "632641", "name": "OXFORD - قــميص أمريكان ايــجل", "cat": "رجالي", "price": 350, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724282825-2820.jpg"}, {"id": "632517", "name": "بــوكليت كـاردونية", "cat": "رجالي", "price": 420, "colors": ["مينت", "اسود", "رمادي", "بيج"], "sizes": ["L", "XL", "XXL", "XL3"], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17972224671-cz-2951.jpg"}, {"id": "632599", "name": "Fc 11 - Women", "cat": "أحذية", "price": 300, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724090717-3021.jpg"}, {"id": "632507", "name": "ترنج اوفر سايز كابتشو", "cat": "رجالي", "price": 400, "colors": ["اسود", "بيج", "زيتي", "لبني", "ابيض"], "sizes": ["L", "XL", "2XL"], "type": "ترنج رجالي", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17972202801-cz-2884.jpg"}, {"id": "632615", "name": "UNISEX - ســليبر بـابلز إيـــفا", "cat": "رجالي", "price": 420, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724158534-2974.jpg"}, {"id": "632563", "name": "كوتش اديداس رياضي", "cat": "أحذية", "price": 620, "colors": [], "sizes": [], "type": "احذية رجالي", "brand": "Adidas", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17972394963-3117.jpg"}, {"id": "632562", "name": "Nike Sportive", "cat": "رجالي", "price": 420, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17972394602-3114.jpg"}, {"id": "632672", "name": "بلوزه بوبلين قطن", "cat": "حريمي", "price": 325, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17972444129-2968.jpg"}, {"id": "632617", "name": "300X100 ســجاده فوم", "cat": "مفروشات", "price": 450, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17972418921-2928.jpg"}, {"id": "632623", "name": "فــستان فـريسكا", "cat": "حريمي", "price": 455, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17972421518-2946.jpg"}, {"id": "632573", "name": "كلوج أديداس شمواه", "cat": "أحذية", "price": 570, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179723990212-3053.jpg"}, {"id": "632614", "name": "ســليبر بابلز نسائي", "cat": "أحذية", "price": 399, "colors": [], "sizes": [], "type": "احذية حريمي", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724154933-2973.jpg"}, {"id": "632671", "name": "بورنص سباحة رجالي ونسائي", "cat": "رياضة", "price": 850, "colors": [], "sizes": [], "type": "ملابس سباحة", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17972442136-2984.jpg"}, {"id": "632505", "name": "طقم شتوي كامل — قميص جوخ كاروه + بنطلون كاردونية مضلع", "cat": "رجالي", "price": 795, "colors": ["أسود", "بيج", "زيتوني", "رمادي غامق"], "sizes": ["L", "XL", "2XL", "3XL"], "type": "قميص / تي شيرت", "brand": "", "note": "طقم شتوي كامل: قميص جوخ كاروه (بيج/رمادي/أزرق — L حتى XXXL) + بنطلون كاردونية مضلع (أسود/بيج/رمادي/زيتي — M حتى XXL)", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17972177631-3065.jpg"}, {"id": "632587", "name": "STWD - شروال وايد ليج", "cat": "رجالي", "price": 435, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17972404816-3041.jpg"}, {"id": "632634", "name": "بنطلون كاردونية مضلع", "cat": "رجالي", "price": 395, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724252918-2904.jpg"}, {"id": "632534", "name": "Balenciaga - سويتشيرت", "cat": "رجالي", "price": 435, "colors": ["اسود", "لبني", "بينك", "رمادي", "بيج", "مينت"], "sizes": ["L", "XL", "XXL", "XXXL"], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17972237587-cz-3058.jpg"}, {"id": "632608", "name": "كفر مرتبه سوسته 120 *200", "cat": "مفروشات", "price": 770, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724126526-3004.jpg"}, {"id": "632604", "name": "ترنج بوكس فيت كباسين", "cat": "رجالي", "price": 720, "colors": [], "sizes": [], "type": "ترنج رجالي", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724111422-2998.jpg"}, {"id": "632663", "name": "عربيه اطفال متحولة", "cat": "أخرى", "price": 120, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724369747-2348.jpg"}, {"id": "632625", "name": "شنطة نسائي جلــد", "cat": "شنط", "price": 320, "colors": [], "sizes": [], "type": "شنط حريمي", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724222610-2948.jpg"}, {"id": "641761", "name": "M31 Restful", "cat": "أحذية", "price": 670, "colors": ["رمادي", "ابيض", "اسود"], "sizes": ["41", "42", "43", "44", "45", "46"], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17981895463155.jpg"}, {"id": "632649", "name": "Fred Perry - قميص اكسفورد مقلم", "cat": "رجالي", "price": 440, "colors": [], "sizes": [], "type": "قميص / تي شيرت", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724311132-2858.jpg"}, {"id": "632659", "name": "CASIO - ساعه", "cat": "ساعات", "price": 325, "colors": [], "sizes": [], "type": "رجالي", "brand": "Casio", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724353343-2780.jpg"}, {"id": "641739", "name": "M11 Summer", "cat": "أحذية", "price": 770, "colors": ["كحلي", "اسود", "بني", "هافان"], "sizes": ["40", "41", "42", "43", "44", "45", "46", "47", "48"], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17981889773144.jpg"}, {"id": "632569", "name": "وصلة بطاريه 2 متر 1000 أمبير", "cat": "إلكترونيات", "price": 520, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17972397419-3124.jpg"}, {"id": "632651", "name": "مايوه مستورد - رجالي", "cat": "رياضة", "price": 140, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724318834-2861.jpg"}, {"id": "632643", "name": "كتاب محادثة لتعليم اللغة الألمانية", "cat": "أخرى", "price": 335, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724291827-2832.jpg"}, {"id": "632650", "name": "Fred Perry - قميص اكسفورد سادة", "cat": "رجالي", "price": 440, "colors": [], "sizes": [], "type": "قميص / تي شيرت", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724314833-2859.jpg"}, {"id": "632652", "name": "قــميص مـحجر قطن", "cat": "رجالي", "price": 270, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724322335-2687.jpg"}, {"id": "632579", "name": "FC 10 -Women", "cat": "أحذية", "price": 300, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724013118-3025.jpg"}, {"id": "632640", "name": "بنطلون كلاسيك سوفت", "cat": "رجالي", "price": 385, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724279124-2791.jpg"}, {"id": "632571", "name": "Box Fit - جــاكت جوخ", "cat": "رجالي", "price": 620, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179723982710-3052.jpg"}, {"id": "632638", "name": "190X120 ســجاده فوم", "cat": "مفروشات", "price": 385, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724270922-2926.jpg"}, {"id": "632673", "name": "شميز شتوي قطن", "cat": "رجالي", "price": 269, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724445310-2747.jpg"}, {"id": "632636", "name": "سوت چيب 3 قطع", "cat": "رجالي", "price": 520, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724260520-2924.jpg"}, {"id": "632662", "name": "Philip plain - بوت رجالي", "cat": "أحذية", "price": 340, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724366046-1878.jpg"}, {"id": "632526", "name": "تــرنج بـوكــس فــيت وايد ليج", "cat": "رجالي", "price": 885, "colors": ["فضي", "كحلي", "زيتي", "اسود"], "sizes": ["L", "XL", "XXL"], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17972231466-cz-3049.jpg"}, {"id": "632514", "name": "ترنج رجالي بسكوته", "cat": "رجالي", "price": 650, "colors": ["أسود", "أبيض", "بيج", "لبني", "رمادي فاتح"], "sizes": ["L", "XL", "2XL", "3XL"], "type": "ترنج رجالي", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17972224166-cz-3057.jpg"}, {"id": "632561", "name": "دريـس إستاندرد", "cat": "حريمي", "price": 570, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17972394211-3099.jpg"}, {"id": "632637", "name": "190X60 ســجاده فوم", "cat": "مفروشات", "price": 266, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724267421-2925.jpg"}, {"id": "632585", "name": "F94 - ترينـج أوفــر سـايز", "cat": "رجالي", "price": 720, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17972404064-3033.jpg"}, {"id": "632535", "name": "adidas - بــنطلون غــطس", "cat": "رجالي", "price": 465, "colors": ["زيتي", "جينزاي", "اسود", "رمادي"], "sizes": ["L", "XL", "XXL", "XL3"], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17972237998-cz-3071.jpg"}, {"id": "632525", "name": "A5 - ترنج رجالي", "cat": "رجالي", "price": 740, "colors": ["أسود", "بني", "رمادي غامق"], "sizes": ["L", "XL", "2XL"], "type": "ترنج رجالي", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17972230695-cz-3059.jpg"}, {"id": "632622", "name": "طقم جرانيت ماركة لايف سمايل العالمية مكون من 10 قطع", "cat": "مطبخ", "price": 6400, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17972421157-2939.jpg"}, {"id": "632574", "name": "إحرام كريب فاخر", "cat": "رجالي", "price": 1920, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179723994513-3062.jpg"}, {"id": "632618", "name": "نظارة سباحة zimex", "cat": "أطفال", "price": 260, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17972419302-2932.jpg"}, {"id": "632631", "name": "بروجكتور رجل الفضاء", "cat": "أخرى", "price": 260, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724241615-2882.jpg"}, {"id": "632607", "name": "سويت شيرت الأهلي", "cat": "رجالي", "price": 375, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724122725-3003.jpg"}, {"id": "632601", "name": "AE7- تـرنج", "cat": "رجالي", "price": 620, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724098419-2990.jpg"}, {"id": "632578", "name": "Fc 03 - Unisex", "cat": "أحذية", "price": 420, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724009517-3024.jpg"}, {"id": "632630", "name": "بـاكدج 3 شروال", "cat": "شنط", "price": 600, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724237714-2881.jpg"}, {"id": "632566", "name": "بنطلون غطس بيزك", "cat": "رجالي", "price": 370, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17972396226-3120.jpg"}, {"id": "632581", "name": "Fc 05 - Big Size", "cat": "أحذية", "price": 330, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724020820-3029.jpg"}, {"id": "641746", "name": "M35 Hiking", "cat": "أحذية", "price": 670, "colors": ["رمادي", "كحلي", "اسود", "ابيض"], "sizes": ["40", "41", "42", "43", "44", "45"], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17981891893156.jpg"}, {"id": "632633", "name": "إسكوتر أطفالي مُستورد", "cat": "أخرى", "price": 550, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724249217-2897.jpg"}, {"id": "641744", "name": "M30 leo", "cat": "أحذية", "price": 1020, "colors": ["اسود", "بني", "هافان"], "sizes": ["40", "41", "42", "43", "44", "45", "46", "47"], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17981891253154.jpg"}, {"id": "632533", "name": "Diesel - هـودي", "cat": "رجالي", "price": 435, "colors": ["زيتي", "اسود", "نبيتي", "لبني", "جملي"], "sizes": ["L", "XL", "2XL", "3XL"], "type": "سويت شيرت / هودي", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17972237136-cz-3051.jpg"}, {"id": "632595", "name": "مــقعد كرسي السيارة", "cat": "أخرى", "price": 520, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724075113-3017.jpg"}, {"id": "632620", "name": "حزام ظهر جلد طبيعي", "cat": "رياضة", "price": 345, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17972420405-2937.jpg"}, {"id": "632621", "name": "SHAKER SMART - شيكر سمارت", "cat": "رياضة", "price": 200, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17972420766-2938.jpg"}, {"id": "632985", "name": "أدوات جيم - مجموعة دعم وتمرين", "cat": "رياضة", "price": 260, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17972690301-2935.jpg"}, {"id": "641749", "name": "بوت اطفالي 2 ابزيم", "cat": "أحذية", "price": 520, "colors": ["اسود", "بني", "بيج"], "sizes": ["22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32"], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17981892783131.jpg"}, {"id": "632576", "name": "قميص جوخ كاروه", "cat": "رجالي", "price": 400, "colors": [], "sizes": [], "type": "قميص / تي شيرت", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724002115-3065.jpg"}, {"id": "632610", "name": "كفر مرتبه سوسته 180 *200", "cat": "مفروشات", "price": 970, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724134128-3006.jpg"}, {"id": "632670", "name": "قمــيص مقــلم سـاده", "cat": "رجالي", "price": 290, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17972440975-2662.jpg"}, {"id": "632660", "name": "صــابوه جلد طبيعي", "cat": "أحذية", "price": 520, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724358144-2785.jpg"}, {"id": "632606", "name": "ليجن مبطن", "cat": "حريمي", "price": 420, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724119024-3001.jpg"}, {"id": "632661", "name": "شوز لونين سوسته", "cat": "أحذية", "price": 260, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724361745-1650.jpg"}, {"id": "632567", "name": "بلانكيت الشتاء", "cat": "مفروشات", "price": 420, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17972396647-3121.jpg"}, {"id": "632580", "name": "Fc 01 - BIg Size", "cat": "أحذية", "price": 380, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724017019-3028.jpg"}, {"id": "632626", "name": "شنطة توت قماش", "cat": "شنط", "price": 275, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724226411-2950.jpg"}, {"id": "632632", "name": "كاميرا لمبة", "cat": "إلكترونيات", "price": 800, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724245316-2887.jpg"}, {"id": "632600", "name": "FC 12 - women", "cat": "أحذية", "price": 320, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724094418-3022.jpg"}, {"id": "632577", "name": "FC 13 - Women", "cat": "أحذية", "price": 420, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724005916-3023.jpg"}, {"id": "632668", "name": "هاند بلندر سيلفر كرست", "cat": "مطبخ", "price": 870, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17972440203-2522.jpg"}, {"id": "632653", "name": "حزام عمودي بدعامات", "cat": "رياضة", "price": 320, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724326236-2692.jpg"}, {"id": "632616", "name": "بورنص سباحة أطفــالي", "cat": "رياضة", "price": 650, "colors": [], "sizes": [], "type": "ملابس سباحة", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724162635-2983.jpg"}, {"id": "641752", "name": "بنطلون رجالي لاين", "cat": "رجالي", "price": 399, "colors": ["اسود", "كحلي", "شانيه"], "sizes": ["L", "XL", "XXL", "XXXL"], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17981893653134.jpg"}, {"id": "632565", "name": "بنطلون سـوفت بيزك", "cat": "رجالي", "price": 350, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17972395865-3119.jpg"}, {"id": "632613", "name": "سويت شيرت راونـد", "cat": "رجالي", "price": 249, "colors": [], "sizes": [], "type": "سويت شيرت / هودي", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724151032-2971.jpg"}, {"id": "632564", "name": "كوتشي نايكي رياضي", "cat": "أحذية", "price": 620, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17972395334-3118.jpg"}, {"id": "632664", "name": "مج حراري", "cat": "مطبخ", "price": 199, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724373548-2349.jpg"}, {"id": "641742", "name": "M22 Ribbed", "cat": "أحذية", "price": 950, "colors": ["اسود", "بني", "هافان"], "sizes": ["40", "41", "42", "43", "44", "45", "46", "47"], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17981890663151.jpg"}, {"id": "641738", "name": "M9 Spanish", "cat": "أحذية", "price": 870, "colors": ["اسود", "بني", "هافان"], "sizes": ["40", "41", "42", "43", "44", "45", "46", "47"], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17981889463143.jpg"}, {"id": "641757", "name": "تــرنج قصات قطن", "cat": "رجالي", "price": 790, "colors": ["جملي", "رمادي", "غامق"], "sizes": ["L", "XL", "XXL"], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17981894533138.jpg"}, {"id": "641748", "name": "بوت اطفالي 2 سكوتش", "cat": "أحذية", "price": 520, "colors": ["اسود", "بني", "بيج"], "sizes": ["22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32"], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17981892483130.jpg"}, {"id": "641754", "name": "تــرنج وتر بروف أديداس", "cat": "رجالي", "price": 820, "colors": ["اسود", "زيتي", "ابيض"], "sizes": ["L", "XL", "XXL"], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17981893943135.jpg"}, {"id": "641755", "name": "ادناء رباط ع الكم", "cat": "حريمي", "price": 550, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17981894243136.jpg"}, {"id": "641736", "name": "LOCK - سويتشيرت", "cat": "رجالي", "price": 500, "colors": ["اسود", "زيتي", "شانيه"], "sizes": ["L", "XL", "XXL"], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17981883003139.jpg"}, {"id": "641747", "name": "M37 Vero", "cat": "أحذية", "price": 1020, "colors": ["اسود", "بني", "هافان"], "sizes": ["40", "41", "42", "43", "44", "45", "46", "47"], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17981892183157.jpg"}, {"id": "632596", "name": "جـاكـيت جوخ كباسيل", "cat": "رجالي", "price": 475, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724078714-3018.jpg"}, {"id": "641737", "name": "M3 Chamois", "cat": "أحذية", "price": 870, "colors": ["كحلي", "اسود", "بني", "هافان"], "sizes": ["40", "41", "42", "43", "44", "45", "46"], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17981884173142.jpg"}, {"id": "641743", "name": "M26 Patchy", "cat": "أحذية", "price": 920, "colors": ["اسود", "بني", "هافان"], "sizes": ["41", "42", "43", "44", "45"], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17981890953153.jpg"}, {"id": "641750", "name": "بوت اطفالي أستيك", "cat": "أحذية", "price": 520, "colors": ["اسود", "بيج", "بني"], "sizes": ["22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32"], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17981893063132.jpg"}, {"id": "632594", "name": "سرير وشنطة الأطفال المتنقلة 2 في 1", "cat": "شنط", "price": 520, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724070712-3015.jpg"}, {"id": "632598", "name": "united - سويت نص سوسته", "cat": "رجالي", "price": 450, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724086716-3020.jpg"}, {"id": "641740", "name": "M18 Zigzag", "cat": "أحذية", "price": 1020, "colors": ["بني", "اسود", "كحلي", "هافان"], "sizes": ["41", "42", "43", "44", "45", "46", "47"], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17981890073146.jpg"}, {"id": "632591", "name": "مرتبه تطريه مقاس 180*200سم", "cat": "مفروشات", "price": 870, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17972405969-3012.jpg"}, {"id": "632590", "name": "مرتبه تطريه مقاس 160*200سم", "cat": "مفروشات", "price": 720, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17972405568-3011.jpg"}, {"id": "632593", "name": "مـفرش غيار بيبي 70*70", "cat": "أخرى", "price": 420, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724067111-3014.jpg"}, {"id": "641751", "name": "بنطلون رجالي كسرتين", "cat": "رجالي", "price": 399, "colors": ["ابيض", "اسود", "بني", "شانيه"], "sizes": ["L", "XL", "XXL", "XXXL"], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17981893363133.jpg"}, {"id": "632597", "name": "ترنج راوند تطريز pcs", "cat": "رجالي", "price": 760, "colors": [], "sizes": [], "type": "ترنج رجالي", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724082815-3019.jpg"}, {"id": "641741", "name": "M19 Italian", "cat": "أحذية", "price": 770, "colors": ["كحلي", "اسود", "بني", "بيج"], "sizes": ["40", "41", "42", "43", "44", "45", "46", "47"], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17981890363147.jpg"}, {"id": "632639", "name": "بنطلون سوفت مضلع", "cat": "رجالي", "price": 385, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724275023-2790.jpg"}, {"id": "632584", "name": "Fc 2 - unisex", "cat": "أحذية", "price": 360, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17972403703-3032.jpg"}, {"id": "641759", "name": "عـرض 3 هـايكول صوف", "cat": "رجالي", "price": 485, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17981894822976.jpg"}, {"id": "632619", "name": "Speedo - شنطة سباحة متعددة الجيوب", "cat": "شنط", "price": 570, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17972419653-2933.jpg"}, {"id": "632589", "name": "مخدة حوامل لكامل الجسم", "cat": "مفروشات", "price": 1070, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17972405207-3046.jpg"}, {"id": "632986", "name": "مشد كورسيه فانله", "cat": "حريمي", "price": 260, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17972690672-2688.jpg"}, {"id": "632987", "name": "مشد كورسيه شورت", "cat": "حريمي", "price": 260, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17972691453-2691.jpg"}, {"id": "632609", "name": "كفر مرتبه سوسته 160 *200", "cat": "مفروشات", "price": 870, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724130227-3005.jpg"}, {"id": "632669", "name": "Puma شــوز", "cat": "أحذية", "price": 370, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17972440584-2556.jpg"}, {"id": "632509", "name": "جــاكت سوفت مُستورد", "cat": "رجالي", "price": 920, "colors": ["اسود", "فضي", "بيج", "رمادي غامق", "زتوني"], "sizes": ["L", "XL", "XXL"], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17972221342-cz-3122.jpg"}, {"id": "632519", "name": "بورنص سباحة مـحير", "cat": "رياضة", "price": 750, "colors": [], "sizes": ["10", "12", "14", "16"], "type": "ملابس سباحة", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17972225302-cz-2985.jpg"}, {"id": "632645", "name": "هوك رياضي (قطعتين)", "cat": "رياضة", "price": 280, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724295828-2833.jpg"}, {"id": "632611", "name": "لحاف الشنطة الذكي", "cat": "شنط", "price": 770, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724137729-3007.jpg"}, {"id": "632582", "name": "Fc 15 - Big Size", "cat": "أحذية", "price": 320, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17972402951-3030.jpg"}, {"id": "632512", "name": "فـيست بــامب", "cat": "رجالي", "price": 435, "colors": ["اسود", "زيتي", "كحلي"], "sizes": ["L", "XL", "XXL", "XXXL"], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17972223385-cz-3066.jpg"}, {"id": "632665", "name": "Adidas Samba", "cat": "أحذية", "price": 325, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724377149-2350.jpg"}, {"id": "632667", "name": "هاف شمواه طبيعي", "cat": "أحذية", "price": 475, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17972439812-2506.jpg"}, {"id": "632528", "name": "Rules - تــرنج شتوي", "cat": "رجالي", "price": 620, "colors": ["اسود", "رمادي", "جملي", "انديجو", "كحلي"], "sizes": ["L", "XL", "XXL", "XXXL", "XXXXL"], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17972234841-cz-2988.jpg"}, {"id": "632529", "name": "ترينج B5 اوفر سايز", "cat": "رجالي", "price": 620, "colors": ["اسود * ابيض", "جملي * اسود", "احضر منت * ابيض", "رصاصي * اسود"], "sizes": ["L", "XL", "XXL", "XXXL", "XXXXL"], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17972235302-cz-2987.jpg"}, {"id": "632602", "name": "جـــاكت جــلد كبسوله", "cat": "رجالي", "price": 720, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724103920-2996.jpg"}, {"id": "632603", "name": "ترنج دبل سوستة بولو", "cat": "رجالي", "price": 720, "colors": [], "sizes": [], "type": "ترنج رجالي", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724107521-2997.jpg"}, {"id": "632583", "name": "قـميص جوخ بــيزك", "cat": "رجالي", "price": 450, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17972403312-3031.jpg"}, {"id": "632655", "name": "كرسي السجود", "cat": "مطبخ", "price": 325, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724334538-2697.jpg"}, {"id": "632658", "name": "جــاكت بــامـب أسباني", "cat": "رجالي", "price": 595, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724349542-2759.jpg"}, {"id": "632612", "name": "مرتبه تطريه مقاس 120*200سم", "cat": "مفروشات", "price": 670, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724141730-3010.jpg"}, {"id": "632648", "name": "قميص مقلم كود 2849", "cat": "رجالي", "price": 375, "colors": [], "sizes": [], "type": "قميص / تي شيرت", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724307231-2849.jpg"}, {"id": "632656", "name": "حزام بطن مقفول", "cat": "رياضة", "price": 170, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724338039-2703.jpg"}, {"id": "632575", "name": "MIU MIU - كلوج", "cat": "أحذية", "price": 570, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179723998114-3063.jpg"}, {"id": "632654", "name": "حزام شداد مطاطي", "cat": "رياضة", "price": 295, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724330237-2693.jpg"}, {"id": "632642", "name": "قميص مقلم اكسفورد", "cat": "رجالي", "price": 350, "colors": [], "sizes": [], "type": "قميص / تي شيرت", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724288226-2830.jpg"}, {"id": "632646", "name": "عقلة رياضية متعددة", "cat": "رياضة", "price": 470, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724299429-2836.jpg"}, {"id": "632568", "name": "وصلة بطاريه 2 متر 600 أمبير", "cat": "إلكترونيات", "price": 420, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17972397008-3123.jpg"}, {"id": "632657", "name": "كرسي يدوي", "cat": "مطبخ", "price": 420, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724342040-2708.jpg"}, {"id": "632530", "name": "NORMAL - تــرنج شتوي", "cat": "رجالي", "price": 620, "colors": ["اسود", "زيتي", "بني", "انديجو"], "sizes": ["L", "XL", "XXL", "XXXL", "XXXXL"], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17972235863-cz-2989.jpg"}, {"id": "632531", "name": "ترينج Vibes اوفر سايز", "cat": "رجالي", "price": 620, "colors": ["اخضر منت * ابيض", "اسود* صاصي", "بني * بيج", "كافيه * ابيض"], "sizes": ["L", "XL", "XXL", "XXXL", "XXXXL"], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17972236304-cz-2986.jpg"}, {"id": "632647", "name": "قميص اكسفورد نص ياقه", "cat": "رجالي", "price": 350, "colors": [], "sizes": [], "type": "قميص / تي شيرت", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724303430-2837.jpg"}, {"id": "632532", "name": "American - هـودي", "cat": "رجالي", "price": 435, "colors": ["ابيض", "اسود", "رمادي", "مينت", "زيتي"], "sizes": ["L", "XL", "2XL", "3XL"], "type": "سويت شيرت / هودي", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/17972236725-cz-3050.jpg"}, {"id": "632635", "name": "ماكينة حلاقة فرعوني - ،KEMEI", "cat": "إلكترونيات", "price": 220, "colors": [], "sizes": [], "type": "", "brand": "", "note": "", "photo": "https://api.cezma.cloud/storage/thumbnails/products/web/179724256919-2908.jpg"}];
+const byCode = new Map(PRODUCTS.map(p => [p.id, p]));
+
+const state = { q: "", cat: "ملابس", shown: PAGE, open: null, form: null };
+
+const money = n => Number(n || 0).toLocaleString("en-US");
+const norm = s => (s || "").toString()
+    .replace(/\u0640/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه")
+    .replace(/\s+/g, " ").trim().toLowerCase();
+
+const el = id => document.getElementById(id);
+const esc = s => (s || "").toString().replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+function categories() {
+    const counts = new Map();
+    PRODUCTS.forEach(p => counts.set(p.cat, (counts.get(p.cat) || 0) + 1));
+    const wear = PRODUCTS.filter(p => WEAR.includes(p.cat)).length;
+    const list = [{ value: "ملابس", label: "ملابس", count: wear }, { value: "الكل", label: "كل المنتجات", count: PRODUCTS.length }];
+    ORDER.filter(c => counts.has(c)).forEach(c => list.push({ value: c, label: c, count: counts.get(c) }));
+    [...counts.keys()].filter(c => !ORDER.includes(c)).forEach(c => list.push({ value: c, label: c, count: counts.get(c) }));
+    return list;
+}
+
+function filtered() {
+    const needle = norm(state.q);
+    return PRODUCTS.filter(p => {
+        if (state.cat === "ملابس") { if (!WEAR.includes(p.cat)) return false; }
+        else if (state.cat !== "الكل" && p.cat !== state.cat) return false;
+        if (!needle) return true;
+        return norm([p.name, p.cat, p.id, (p.colors || []).join(" "), (p.sizes || []).join(" ")].join(" ")).includes(needle);
+    });
+}
+
+function renderSegments() {
+    const host = el("segments");
+    host.innerHTML = categories().map(c =>
+        `<button class="segment" type="button" data-cat="${esc(c.value)}" aria-pressed="${c.value === state.cat}">${esc(c.label)} (${c.count})</button>`
+    ).join("");
+}
+
+function renderGrid() {
+    const list = filtered();
+    const visible = list.slice(0, state.shown);
+    el("grid").innerHTML = visible.map(p => `
+        <button class="card" type="button" data-code="${esc(p.id)}">
+            <span class="card-media">${p.photo ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy">` : ""}</span>
+            <span class="card-title">${esc(p.name)}</span>
+            <span class="card-price">${money(p.price)} <span>جنيه</span></span>
+            ${(p.sizes && p.sizes.length) ? `<span class="card-meta">مقاسات: ${esc(p.sizes.join("، "))}</span>` : ""}
+        </button>
+    `).join("");
+    el("empty").hidden = list.length > 0;
+    el("moreRow").hidden = state.shown >= list.length;
+    el("resultLine").textContent = list.length ? `بتشوف ${visible.length} من ${list.length} منتج` : "";
+    el("resetBtn").hidden = state.cat === "ملابس" && !state.q;
+    el("mastCount").textContent = `${PRODUCTS.length} منتج`;
+}
+
+function orderMessage(p, f) {
+    return [
+        "طلب من موقع ستايل | ملابس اونلاين",
+        "",
+        `كود المنتج: ${p.id}`,
+        `المنتج: ${p.name}`,
+        `السعر: ${money(p.price)} جنيه`,
+        `المقاس: ${f.size || "لسه مش محدد"}`,
+        `اللون: ${f.color || "لسه مش محدد"}`,
+        `الكمية: ${f.qty}`,
+        `الإجمالي قبل الشحن: ${money(p.price * f.qty)} جنيه`,
+        "",
+        `الاسم: ${f.name || "—"}`,
+        `التليفون: ${f.phone || "—"}`,
+        `المحافظة: ${f.gov || "—"}`,
+        `العنوان: ${f.address || "—"}`,
+        `ملاحظات: ${f.notes || "—"}`
+    ].join("\n");
+}
+
+function openSheet(code) {
+    const p = byCode.get(code);
+    if (!p) return;
+    state.open = code;
+    state.form = { size: "", color: "", qty: 1, name: "", phone: "", gov: "", address: "", notes: "" };
+    renderSheet();
+    el("sheet").classList.add("open");
+    el("sheet").setAttribute("aria-hidden", "false");
+    el("backdrop").classList.add("open");
+    document.body.style.overflow = "hidden";
+}
+
+function closeSheet() {
+    state.open = null;
+    el("sheet").classList.remove("open");
+    el("sheet").setAttribute("aria-hidden", "true");
+    el("backdrop").classList.remove("open");
+    document.body.style.overflow = "";
+}
+
+function renderSheet() {
+    const p = byCode.get(state.open);
+    const f = state.form;
+    if (!p || !f) return;
+    el("sheetTitle").textContent = p.name;
+    el("sheetPrice").innerHTML = `${money(p.price)} <span>جنيه</span>`;
+    const specs = [
+        ["كود المنتج", p.id],
+        ["القسم", p.cat],
+        p.type ? ["النوع", p.type] : null,
+        p.brand ? ["الماركة", p.brand] : null,
+        ["الألوان", (p.colors && p.colors.length) ? p.colors.join("، ") : "اسأل على واتساب"],
+        ["المقاسات", (p.sizes && p.sizes.length) ? p.sizes.join("، ") : "اسأل على واتساب"]
+    ].filter(Boolean);
+
+    const sizeField = (p.sizes && p.sizes.length)
+        ? `<div class="field"><span>المقاس</span><div class="chip-set">${p.sizes.map(s => `<button class="chip" type="button" data-size="${esc(s)}" aria-pressed="${f.size === s}">${esc(s)}</button>`).join("")}</div></div>`
+        : `<label class="field"><span>المقاس (اكتبه لو تعرفه)</span><input id="fSize" value="${esc(f.size)}" autocomplete="off"></label>`;
+    const colorField = (p.colors && p.colors.length)
+        ? `<div class="field"><span>اللون</span><div class="chip-set">${p.colors.map(c => `<button class="chip" type="button" data-color="${esc(c)}" aria-pressed="${f.color === c}">${esc(c)}</button>`).join("")}</div></div>`
+        : `<label class="field"><span>اللون (اكتبه لو تعرفه)</span><input id="fColor" value="${esc(f.color)}" autocomplete="off"></label>`;
+
+    const message = orderMessage(p, f);
+    const missing = [!f.name.trim() && "الاسم", !f.phone.trim() && "رقم التليفون", !f.gov && "المحافظة", !f.address.trim() && "العنوان"].filter(Boolean);
+
+    el("sheetBody").innerHTML = `
+        <div class="sheet-media">${p.photo ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}">` : ""}</div>
+        <dl class="spec-list">${specs.map(([k, v]) => `<div class="spec"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+        ${sizeField}
+        ${colorField}
+        <div class="field"><span>الكمية</span><div class="qty"><button type="button" data-qty="-1" aria-label="قلل الكمية">-</button><span>${f.qty}</span><button type="button" data-qty="1" aria-label="زود الكمية">+</button></div></div>
+        <label class="field"><span>الاسم</span><input id="fName" value="${esc(f.name)}" autocomplete="name"></label>
+        <label class="field"><span>التليفون (تقدر تكتب أكتر من رقم)</span><input id="fPhone" value="${esc(f.phone)}" inputmode="tel" autocomplete="tel"></label>
+        <label class="field"><span>المحافظة</span><select id="fGov"><option value="">اختار المحافظة</option>${GOVERNORATES.map(g => `<option value="${esc(g)}" ${f.gov === g ? "selected" : ""}>${esc(g)}</option>`).join("")}</select></label>
+        <label class="field"><span>العنوان بالتفصيل</span><input id="fAddress" value="${esc(f.address)}" autocomplete="street-address"></label>
+        <label class="field"><span>ملاحظات (اختياري)</span><input id="fNotes" value="${esc(f.notes)}"></label>
+        <div class="summary"><pre>${esc(message)}</pre></div>
+        ${missing.length ? `<p class="hint">كمّل ${esc(missing.join("، "))} عشان الطلب يوصل كامل.</p>` : `<p class="hint">الرسالة جاهزة، اضغط الزرار وابعت من عندك.</p>`}
+        <a class="sheet-cta" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}" target="_blank" rel="noreferrer">اطلب على واتساب</a>
+    `;
+}
+
+function update(field, value, rerender = false) {
+    if (!state.form) return;
+    state.form[field] = value;
+    if (rerender) renderSheet();
+    else {
+        const p = byCode.get(state.open);
+        const box = el("sheetBody").querySelector(".summary pre");
+        if (p && box) box.textContent = orderMessage(p, state.form);
+        const cta = el("sheetBody").querySelector(".sheet-cta");
+        if (p && cta) cta.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(orderMessage(p, state.form))}`;
+    }
+}
+
+document.addEventListener("click", e => {
+    const seg = e.target.closest(".segment");
+    if (seg) { state.cat = seg.dataset.cat; state.shown = PAGE; renderSegments(); renderGrid(); return; }
+    const card = e.target.closest(".card");
+    if (card) { openSheet(card.dataset.code); return; }
+    if (e.target.closest("#sheetClose") || e.target.id === "backdrop") { closeSheet(); return; }
+    const size = e.target.closest("[data-size]");
+    if (size) { update("size", size.dataset.size, true); return; }
+    const color = e.target.closest("[data-color]");
+    if (color) { update("color", color.dataset.color, true); return; }
+    const qty = e.target.closest("[data-qty]");
+    if (qty) { update("qty", Math.min(20, Math.max(1, state.form.qty + Number(qty.dataset.qty))), true); return; }
+    if (e.target.id === "moreBtn") { state.shown += PAGE; renderGrid(); return; }
+    if (e.target.id === "resetBtn") { state.q = ""; state.cat = "ملابس"; state.shown = PAGE; el("search").value = ""; renderSegments(); renderGrid(); }
+});
+
+document.addEventListener("input", e => {
+    if (e.target.id === "search") { state.q = e.target.value; state.shown = PAGE; renderGrid(); return; }
+    const map = { fSize: "size", fColor: "color", fName: "name", fPhone: "phone", fAddress: "address", fNotes: "notes" };
+    if (map[e.target.id]) update(map[e.target.id], e.target.value);
+});
+
+document.addEventListener("change", e => {
+    if (e.target.id === "fGov") update("gov", e.target.value);
+});
+
+document.addEventListener("keydown", e => { if (e.key === "Escape" && state.open) closeSheet(); });
+
+const masthead = el("masthead");
+addEventListener("scroll", () => { masthead.classList.toggle("is-stuck", scrollY > 8); }, { passive: true });
+
+const SHEET_API = "https://opensheet.elk.sh/1AJhEZBVOs2DO41VTyjku2L8bJNRmpeaHz9F8ZkpnMb4/" + encodeURIComponent("المنتجات");
+fetch(SHEET_API).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(rows => {
+    if (!Array.isArray(rows) || rows.length < 6) return;
+    const list = rows.map(row => {
+        const at = k => (row[k] || "").toString().trim();
+        const code = at("الكود"), name = at("الاسم");
+        if (!code || !name) return null;
+        const off = at("مفعل");
+        if (off === "لا" || off === "0") return null;
+        const base = byCode.get(code) || {};
+        const price = Number(at("السعر").replace(/[^\d.]/g, ""));
+        return {
+            id: code, name,
+            cat: at("القسم") || base.cat || "أخرى",
+            price: price > 0 ? price : (base.price || 0),
+            colors: at("الألوان") ? at("الألوان").split(/[،,\/]/).map(s => s.trim()).filter(Boolean) : (base.colors || []),
+            sizes: at("المقاسات") ? at("المقاسات").split(/[،,\/]/).map(s => s.trim()).filter(Boolean) : (base.sizes || []),
+            type: at("النوع") || base.type || "",
+            brand: at("الماركة") || base.brand || "",
+            note: at("الوصف") || base.note || "",
+            photo: base.photo || ""
+        };
+    }).filter(Boolean);
+    if (list.length >= 6) { PRODUCTS = list; PRODUCTS.forEach(p => byCode.set(p.id, p)); renderSegments(); renderGrid(); }
+}).catch(() => {});
+
+renderSegments();
+renderGrid();
+</script>
+</body>
+</html>
