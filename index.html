@@ -247,7 +247,7 @@ footer.site-footer { margin-top: 40px; background: var(--ink); color: var(--pape
                 <ol class="steps">
                     <li>اختار المنتج، واضغط عليه عشان تفتح بيانات الطلب.</li>
                     <li>اختار المقاس واللون والكمية، واكتب اسمك وتليفونك ومحافظتك وعنوانك.</li>
-                    <li>اضغط «اطلب على واتساب»، الرسالة بتوصلنا كاملة، وإحنا نأكد الطلب والشحن معاك.</li>
+                    <li>اضغط «اتمام الطلب»، رسالة واتساب بتفتح مكتوبة بكل البيانات، اضغط «إرسال» وخلاص.</li>
                 </ol>
                 <p class="small">الشحن 80 جنيه لكل محافظات مصر، والدفع عند الاستلام. المنتجات اللي مش مكتوب عليها الألوان والمقاسات، اسأل عنها في نفس رسالة الطلب.</p>
             </div>
@@ -442,7 +442,7 @@ function renderSheet() {
         <label class="field"><span>ملاحظات (اختياري)</span><input id="fNotes" value="${esc(f.notes)}"></label>
         <div class="summary"><pre>${esc(message)}</pre></div>
         ${missing.length ? `<p class="hint">كمّل ${esc(missing.join("، "))} عشان الطلب يوصل كامل.</p>` : `<p class="hint">الرسالة جاهزة، اضغط الزرار وابعت من عندك.</p>`}
-        <a class="sheet-cta" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}" target="_blank" rel="noreferrer">اطلب على واتساب</a>
+        <a class="sheet-cta" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}" target="_blank" rel="noreferrer">اتمام الطلب</a>
     `;
 }
 
